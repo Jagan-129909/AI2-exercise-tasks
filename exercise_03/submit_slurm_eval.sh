@@ -1,4 +1,6 @@
-#!/bin/bash
+git add src/
+git commit -m "Complete exercise 03: image classification pipeline"
+git push#!/bin/bash
 #SBATCH --job-name=eval_%u
 #SBATCH --output=outputs/logs/eval_%j.out
 #SBATCH --error=outputs/logs/eval_%j.err

@@ -21,6 +21,16 @@ import torch
 #
 # Step 4: Print x.grad (use .item()) — this holds the computed gradient.
 
+x = torch.tensor(4.0, requires_grad=True)
+y = 3 * x**3 - 2 * x**2 + x
+
+y.backward()
+print(x.grad.item())
+
+
+
+
+
 
 # ===========================================================================
 # Task 2: Manual Gradient Verification
@@ -69,19 +79,27 @@ x2 = None
 # Task 4: torch.no_grad()
 # ===========================================================================
 # Step 1: Create a tensor x3 with value 5.0 and requires_grad=True.
-x3 = None
+x3 = torch.tensor(5.0, requires_grad=True)
 
 # Step 2: Inside a "with torch.no_grad():" block, compute y_no_grad = x3 * 2.
 #         Print y_no_grad.requires_grad — should be False.
-y_no_grad = None
+
+with torch.no_grad():
+    y_no_grad = x3 * 2
+print( y_no_grad.requires_grad)    
+
+
 
 # Step 3: Outside the block, compute z_with_grad = x3 * 2.
 #         Print z_with_grad.requires_grad — should be True.
 #
-# This demonstrates how no_grad() prevents gradient tracking.
-# You will use this during model evaluation in later exercises
-# to save memory and computation.
-z_with_grad = None
+
+
+
+z_with_grad = x3 * 2
+print(z_with_grad.requires_grad)
+
+
 
 
 # ===========================================================================

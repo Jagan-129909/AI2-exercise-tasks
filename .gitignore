@@ -16,3 +16,6 @@ saved/
 # OS files
 .DS_Store
 Thumbs.db
+
+# Training logs
+outputs/logs/

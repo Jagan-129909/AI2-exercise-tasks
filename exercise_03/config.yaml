@@ -9,7 +9,7 @@
 # ============================================================================
 
 # --- Experiment ---
-experiment_name: "plantwild_baseline"
+experiment_name: no_augmentation
 seed: 42
 
 # --- Data ---
@@ -17,8 +17,8 @@ data:
   root_dir: "data/plantwild"
   image_size: 128
   batch_size: 32
-  num_workers: 4
-  augmentation: true         # set to false to compare training without augmentation
+  num_workers: 2
+  augmentation: false       # set to false to compare training without augmentation
 
 # --- Model ---
 model:

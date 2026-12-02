@@ -7,6 +7,15 @@ Solve each task below. Run this script to verify your solutions:
 
 import torch
 
+a = torch.randn(2, 3, 224, 224) 
+print(a.shape)    
+print(a.dtype)    
+print(a.device) 
+
+# task2 
+if torch.cuda.is_available():
+    a_gpu = a.to('cuda')
+    print(a_gpu.device)
 
 # ===========================================================================
 # Task 1: Tensor Creation and Inspection
@@ -17,6 +26,18 @@ import torch
 #
 # Hint: torch.randn() creates a tensor with random values from a
 # normal distribution. Pass the dimensions as arguments.
+
+import torch
+
+a = torch.randn(2, 3, 224, 224) 
+print(a.shape)    
+print(a.dtype)    
+print(a.device) 
+
+
+
+
+
 
 
 # ===========================================================================
@@ -29,6 +50,21 @@ import torch
 # Step 2: Move the tensor using .to('cuda').
 # Step 3: Print the .device attribute to confirm.
 
+import torch
+
+a = torch.randn(2, 3, 224, 224) 
+print(a.shape)    
+print(a.dtype)    
+print(a.device) 
+print("Before:", a.device)
+
+# task2 
+if torch.cuda.is_available():
+    a_gpu = a.to('cuda')
+    print(a_gpu.device)
+
+
+print("After:", a_gpu.device)
 
 # ===========================================================================
 # Task 3: Indexing and Slicing
@@ -41,7 +77,12 @@ import torch
 #
 # Step 2: Extract only the green channel (index 1) of that image.
 #         Print its shape — should be (32, 32).
+x = torch.randn(8, 3, 32, 32)
+x_first = x[4]
+print(x_first.shape)
 
+x_green = x[4,1]
+print(x_green.shape)
 
 # ===========================================================================
 # Task 4: Permute — HWC to CHW
@@ -53,6 +94,13 @@ import torch
 #         You need to reorder dimensions: dim 2 → 0, dim 0 → 1, dim 1 → 2.
 # Step 2: Print both shapes to confirm (64, 64, 3) → (3, 64, 64).
 
+
+
+x_hwc = torch.randn(64, 64, 3)
+x = x_hwc.permute(2,0,1)
+
+print(x_hwc.shape)
+print(x.shape)
 
 # ===========================================================================
 # Task 5: Squeeze and Unsqueeze
@@ -66,6 +114,19 @@ import torch
 #
 # This pattern is common: models expect batched input [B, C, H, W],
 # so a single image needs unsqueeze before passing through.
+
+a = torch.randn(3, 128, 128)
+a_batched = a.unsqueeze(0)
+print(a_batched.shape)
+
+
+a_back = a_batched.squeeze(0)
+print(a_back.shape)
+
+
+
+
+
 
 
 # ===========================================================================
@@ -81,7 +142,14 @@ import torch
 # else gets flattened into one dimension. You can pass -1 to let
 # PyTorch infer the flattened size automatically.
 
+x = torch.randn(4, 16, 8, 8)
+y = x.view(4,1024)
 
+print(y.shape)
+
+y_auto = x.view(4,-1)
+print(y_auto.shape)
+print("After:",y_auto.shape)
 # ===========================================================================
 # Task 7: Basic Math
 # ===========================================================================
@@ -93,3 +161,16 @@ import torch
 #    Compute the mean pixel value across the batch dimension (dim=0).
 #    Print the resulting shape — should be (3, 32, 32).
 #    This is how dataset mean is computed for normalization.
+x = torch.randn(3,3)
+y = torch.randn(3,3)
+
+z = x*y
+z_z = x@y
+
+print(f"Element-wise product:", {z})
+print(f"Their matrix product is :",{z_z})
+
+
+a = torch.randn(4, 3, 32, 32)
+b = a.mean(dim=0)
+print(b.shape)
